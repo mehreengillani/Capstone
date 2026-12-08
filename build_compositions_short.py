@@ -1,3 +1,5 @@
+# Prompts: https://github.com/mehreengillani/Capstone/blob/main/prompts.py (Test 1) and the collect_* scripts (Tests 2-3)
+# Data (request access): https://drive.google.com/drive/folders/1vp1sEY7awBXjCVBoUAgrlCpK4vzWGYqq
 # build_compositions_short.py (manual tiers)
 # Builds short-item compositions with HAND-ASSIGNED product tiers
 # based on CRM market positioning (Gartner/Forrester-aligned).

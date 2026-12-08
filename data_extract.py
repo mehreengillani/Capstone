@@ -1,3 +1,5 @@
+# Prompts: https://github.com/mehreengillani/Capstone/blob/main/prompts.py (Test 1) and the collect_* scripts (Tests 2-3)
+# Data (request access): https://drive.google.com/drive/folders/1vp1sEY7awBXjCVBoUAgrlCpK4vzWGYqq
 # sanity_check.py
 # Full collection run: all 150 prompts x 3 engines x RUNS repeats.
 # Results saved to CSV with resume support — since Claude/OpenAI calls cost

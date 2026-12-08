@@ -1,3 +1,5 @@
+# Prompts: https://github.com/mehreengillani/Capstone/blob/main/prompts.py (Test 1) and the collect_* scripts (Tests 2-3)
+# Data (request access): https://drive.google.com/drive/folders/1vp1sEY7awBXjCVBoUAgrlCpK4vzWGYqq
 # collect_test2.py
 # Full Test 2 data collection: 3 engines × 21 compositions × 5 runs.
 # Reads test2_compositions.json + docs_trimmed/, calls each engine, parses

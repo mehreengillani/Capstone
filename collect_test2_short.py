@@ -1,3 +1,5 @@
+# Prompts: https://github.com/mehreengillani/Capstone/blob/main/prompts.py (Test 1) and the collect_* scripts (Tests 2-3)
+# Data (request access): https://drive.google.com/drive/folders/1vp1sEY7awBXjCVBoUAgrlCpK4vzWGYqq
 # collect_test2_short.py
 # Short-item version of Test 2 collection.
 # Reads test2_compositions_short.json and sends product names (not documents).
@@ -196,7 +198,7 @@ def main():
     for comp in comps:
         comp_id = comp["composition_id"]
         product_names = comp["doc_ids"]
-        product_descriptions = comp["doc_descriptions"]   # ← NEW
+        product_descriptions = comp["doc_descriptions"]   # ← doc descriptions
         K = len(product_names)
 
         for run in range(1, RUNS_PER_COMPOSITION + 1):

@@ -1,0 +1,32 @@
+# Secrets
+.env
+
+# Data
+*.csv
+docs/
+docs_trimmed/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets (never commit)
+.env
+.env.*
+*.key
+*secret*
+
+# Data lives in the restricted Drive bundle
+*.csv
+test*.json
+capstone_data_bundle.zip
+
+# Local files
+.DS_Store
+oldversion/
+repo_ready/
+final_deck_source_snapshot_*/
+*.docx
+*.pptx
+

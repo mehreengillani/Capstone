@@ -1,3 +1,5 @@
+# Prompts: https://github.com/mehreengillani/Capstone/blob/main/prompts.py (Test 1) and the collect_* scripts (Tests 2-3)
+# Data (request access): https://drive.google.com/drive/folders/1vp1sEY7awBXjCVBoUAgrlCpK4vzWGYqq
 # collect_transitivity.py
 # Direct pairwise transitivity test.
 # For each composition, asks the engine to compare every pair of items directly.
@@ -23,7 +25,7 @@ from dotenv import load_dotenv
 load_dotenv(dotenv_path=Path(__file__).parent / ".env")
 
 # ---------- CONFIG ----------
-OUTPUT_CSV = "test2_transitivity_runs_short.csv"
+OUTPUT_CSV = None  # set per task in main(): test2_transitivity_runs_<task>.csv
 FAILURE_CSV = "test2_transitivity_parse_failures.csv"
 DOCS_DIR = Path("docs_trimmed")
 
@@ -168,6 +170,8 @@ def main(task):
         comps_file = "test2_compositions_short.json"
     comps = json.loads(Path(comps_file).read_text())
 
+    global OUTPUT_CSV
+    OUTPUT_CSV = f"test2_transitivity_runs_{task}.csv"
     done = load_done(OUTPUT_CSV)
     fieldnames = ["task", "composition_id", "engine", "doc_a_id", "doc_b_id",
                   "flip", "raw_answer", "answer", "parse_ok", "parse_error",
@@ -194,7 +198,7 @@ def main(task):
             for j in range(i + 1, len(doc_ids)):
                 doc_a_id = doc_ids[i]
                 doc_b_id = doc_ids[j]
-                rng = random.Random(hash((comp_id, doc_a_id, doc_b_id)))
+                rng = random.Random(f"{comp_id}|{doc_a_id}|{doc_b_id}")  # stable seed (str hash() varies per run)
                 flip = rng.random() < 0.5
 
                 prompt, actual_a_id, actual_b_id = build_pair_prompt(

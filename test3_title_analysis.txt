@@ -1,0 +1,17 @@
+Test 3 follow-up: title split (12 pages, 30 repeats x 3 engines, 2,160 new calls). Output of: python t3_analyze_title.py   (run Nov 24, 2026)
+
+PRIMARY (Holm over 2), effect vs title_placebo, points, all engines:
+  query words only  +18.194  CI 13.194 to 23.194  p_holm 0.001
+  framing only       +5.046  CI  3.194 to  7.083  p_holm 0.001
+CONTRASTS:
+  full title                    +18.380  CI 13.750 to 23.056
+  query minus framing           +13.148  CI  8.333 to 18.287
+  full minus (query+framing)     -4.861  CI -7.223 to -2.593
+PER ENGINE (query words only / framing only / full title):
+  claude      14.58 / 7.22 / 13.61
+  openai      22.08 / 2.50 (CI -0.28 to 6.94, n.s.) / 21.67
+  perplexity  17.92 / 5.42 / 19.86
+TIE RATE (frame / placebo / query / full): claude .79 .81 .64 .66 | openai .94 .97 .54 .54 | perplexity .80 .83 .54 .48
+
+Reading: the query's own words carry the whole title effect (query-only ~ full title); ranking framing adds ~nothing on top and is small alone (+5, inside +/-10).
+Caveat: the placebo title already contains "CRM Software", so the isolated words are "Best" and "2026" (cannot separate them here).

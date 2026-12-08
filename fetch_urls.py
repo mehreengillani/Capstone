@@ -1,3 +1,5 @@
+# Prompts: https://github.com/mehreengillani/Capstone/blob/main/prompts.py (Test 1) and the collect_* scripts (Tests 2-3)
+# Data (request access): https://drive.google.com/drive/folders/1vp1sEY7awBXjCVBoUAgrlCpK4vzWGYqq
 # fetch_urls.py
 # End-to-end document fetcher for Test 2.
 # Reads sanity_check.csv → builds URL pool for one query → fetches all URLs

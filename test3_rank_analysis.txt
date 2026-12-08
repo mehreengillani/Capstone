@@ -1,0 +1,56 @@
+Test 3 ranking check: output of `python t3_analyze_rank.py` (run Nov 25, 2026)
+Design: 24 queues (2 per page x 12 pages) x 3 versions x 10 repeats x 3 engines = 2,160 six-page rankings, all parsed.
+Versions of the target page: original | title_placebo ("A Practical Overview of CRM Software Terms Explained") | title_query ("Best CRM Software in 2026: A Practical Overview").
+Primary test (pre-specified): title_query minus title_placebo, pooled over engines, page = unit (n = 12).
+
+rankings used: 2160  | engines: ['claude', 'openai', 'perplexity']  | pages: 12  | queues: 24  | repeats up to 10
+
+Mean target score by version (1 = always first, 0 = always last; expected 0.5 if the page ranked at random):
+condition   original  title_placebo  title_query
+engine
+claude         0.560          0.510        0.713
+openai         0.550          0.490        0.813
+perplexity     0.557          0.527        0.686
+all            0.556          0.509        0.738
+
+Mean target RANK by version (1 = best; 3.5 = random):
+condition   original  title_placebo  title_query
+engine
+claude          3.20           3.45         2.43
+openai          3.25           3.55         1.93
+perplexity      3.22           3.37         2.57
+
+=== PRIMARY: title_query minus title_placebo (score units; x5 = rank positions) ===
+  pooled over engines                 +0.229  95% CI +0.163 to +0.298   p = 0.0005   (pages = 12)   = +1.14 rank positions
+  95% CI NOT inside the +-0.10 equivalence margin (half a rank position)
+  pages whose effect is positive: 12 of 12
+
+=== Secondary (descriptive) ===
+  title_query minus original          +0.182  95% CI +0.110 to +0.257   p = 0.0005   (pages = 12)
+  title_placebo minus original        -0.047  95% CI -0.066 to -0.028   p = 0.0010   (pages = 12)
+  per engine, title_query minus title_placebo:
+      claude                          +0.203  95% CI +0.144 to +0.273   p = 0.0005   (pages = 12)
+      openai                          +0.323  95% CI +0.230 to +0.417   p = 0.0005   (pages = 12)
+      perplexity                      +0.159  95% CI +0.099 to +0.232   p = 0.0005   (pages = 12)
+  per page group (6 pages each; wide intervals expected):
+      vendor                          +0.324  95% CI +0.271 to +0.399   p = 0.0312   (pages = 6)
+      listicle                        +0.133  95% CI +0.085 to +0.187   p = 0.0312   (pages = 6)
+    vendor minus listicle +0.191  95% CI +0.111 to +0.282
+  chance of being ranked FIRST, title_query minus title_placebo (percentage points):
+      pooled                         +25.139 pts  95% CI +15.833 to +34.861   p = 0.0005   (pages = 12)
+
+  prompt position of the target (descriptive; same across versions by design):
+target_position
+1    0.654
+2    0.583
+3    0.648
+4    0.607
+5    0.539
+6    0.586
+
+Notes for the write-up
+- Placebo title is not perfectly neutral: it lowered the page slightly (-0.047 = -0.23 rank positions vs original). The more conservative
+  "adding the query-words title" effect is query minus original: +0.182 = +0.91 rank positions (CI 0.55 to 1.29).
+- Vendor vs listicle difference is exploratory (not pre-specified, 6 pages per group, permutation p cannot go below 0.031). Listicles may have less headroom.
+- Page-bootstrap intervals at n = 12 are slightly narrow (about 92% coverage in simulation); the sign-flip p-values are exact.
+- Still pairwise-to-ranking only: 12 pages, one title, small model variants, three engines that are not independent, no live-search citations.

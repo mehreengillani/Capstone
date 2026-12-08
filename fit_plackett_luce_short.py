@@ -1,3 +1,5 @@
+# Prompts: https://github.com/mehreengillani/Capstone/blob/main/prompts.py (Test 1) and the collect_* scripts (Tests 2-3)
+# Data (request access): https://drive.google.com/drive/folders/1vp1sEY7awBXjCVBoUAgrlCpK4vzWGYqq
 # fit_plackett_luce.py
 # Fits Plackett-Luce per (composition_id, engine) from test2_runs.csv.
 # Saves per-document worths to test2_pl_worths.csv.
