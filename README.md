@@ -20,7 +20,7 @@ The result data (about 21 MB of `.csv` / `.json` files, including the Test 1 dat
 ## Quick start: reproduce every result (no API calls, no keys)
 
 ```bash
-pip install -r requirements.txt     # pandas numpy scipy matplotlib jupyter ...
+pip install -r requirements.txt     # pandas numpy scipy matplotlib statsmodels choix jupyter (Python 3.10+)
 jupyter nbconvert --to notebook --execute --inplace test1_results.ipynb
 jupyter nbconvert --to notebook --execute --inplace test2_results.ipynb
 jupyter nbconvert --to notebook --execute --inplace test3_results.ipynb
@@ -68,11 +68,10 @@ Run from this folder. Each notebook reads only the saved `.csv` / `.json` files 
 | Collect | `t3_collect_pairs.py`, `t3_collect_pairs_title.py`, `t3_collect_rank.py` → `test3_pairs_*.csv`, `test3_pairs_title_*.csv`, `test3_rank_*.csv` |
 | Analyse | `t3_analyze_pairs_v2.py`, `t3_analyze_title.py`, `t3_analyze_rank.py` → `test3_title_analysis.txt`, `test3_rank_analysis.txt`, `test3_rank_page_effects.csv` |
 
-Earlier drafts, first-iteration scripts and superseded result files are in `oldversion/`.
 
 ## Re-collecting data (optional; needs API keys and costs money)
 
-Create a `.env` file (never commit it) with `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `CLAUDE_API_KEY`. The collection scripts resume from their output files and have `--dry-run` / `--limit` options (see each file's header). The notebooks do not need any of this.
+Install `pip install -r requirements-collect.txt` (API clients, `playwright`, `trafilatura`; then run `playwright install` once). Create a `.env` file (never commit it) with `OPENAI_API_KEY`, `PERPLEXITY_API_KEY`, `CLAUDE_API_KEY`. The collection scripts resume from their output files and have `--dry-run` / `--limit` options (see each file's header). The notebooks do not need any of this.
 
 ## Data notes
 
@@ -80,4 +79,5 @@ Create a `.env` file (never commit it) with `OPENAI_API_KEY`, `PERPLEXITY_API_KE
 - `claude_search_characterization.csv` comes from a separate re-run of Claude; per-run agreement with the original runs is 531 of 575. See Section 2 of `test1_results.ipynb`.
 - The statistic in the Test 3 "statistic" edit is invented stimulus text, not a finding.
 - `t3_features.py` and `t3_relate_worths.py` contain absolute paths from the environment where they were first run; edit the path at the top before running them.
-- CSV files and `docs*/` are listed in `.gitignore`. Remove those lines if you want the data in the repository (about 25 MB) so the notebooks run after a clone.
+- CSV files, the data `.json` files and `docs*/` are listed in `.gitignore` on purpose. The data is shared through the restricted Drive bundle (see "Get the data first" above), so the repository holds code and notebooks only.
+- `t3_perplexity.py` (text-perplexity feature) also needs `torch` and `transformers`; they are not in `requirements.txt` because they are large and the notebooks do not need them.

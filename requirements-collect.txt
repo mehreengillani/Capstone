@@ -1,0 +1,9 @@
+# Only needed to re-collect data (API calls cost money; see README).
+# Install requirements.txt first.
+anthropic
+openai
+perplexityai
+python-dotenv
+playwright
+trafilatura
+# After installing: playwright install

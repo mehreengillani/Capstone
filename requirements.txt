@@ -1,12 +1,11 @@
-pandas
-numpy
-scipy
-matplotlib
-seaborn
-anthropic
-openai
-perplexityai
-playwright
-trafilatura
-choix
-python-dotenv
+# Reproduce the notebooks and re-run the analysis scripts (no API calls, no keys).
+# Tested with Python 3.10.
+pandas>=2.0
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+statsmodels>=0.14
+choix>=0.3
+jupyter
+nbconvert
+ipykernel
