@@ -28,8 +28,24 @@ jupyter nbconvert --to notebook --execute --inplace test3_results.ipynb
 
 Run from this folder. Each notebook reads only the saved `.csv` / `.json` files listed at its top, recomputes the cheap quantities from the raw runs, and reads the saved outputs of the slow ones (2,000-shuffle permutations, bootstraps, likelihood-ratio tests). Each runs in well under a minute. Random steps use fixed seeds. The notebooks print the corresponding numbers from the report next to their own where they can.
 
-## Headline results (final report, v4)
+## Reproduce the report (Quarto)
 
+The report is `quarto/report.qmd`. The rendered copies are `quarto/report.pdf` and `quarto/report.html`.
+
+1. Install [Quarto](https://quarto.org) and do the `pip install` and data steps from the Quick start above.
+2. Rebuild everything from the data (re-runs the three notebooks in `quarto/_nb/`, then renders HTML, PDF and Word):
+
+   ```bash
+   bash quarto/run_report.sh
+   ```
+
+3. Or re-render only the text, using the results already saved in the notebooks:
+
+   ```bash
+   cd quarto && quarto render report.qmd --to html,typst
+   ```
+
+## Headline results (final report, v4)
 - **Test 1.** Finding is steadier than citing, also at equal list size (top 5): Perplexity 0.96 vs 0.70; Claude 0.65 vs 0.48; OpenAI shows citations only, 0.23. Claude searched in about 4 of 10 runs, mostly on commercial questions; OpenAI recorded no citation in about 27% of runs.
 - **Test 2.** Removing one page shifts the order of the others only slightly (0.5 to 3.3 points, every 95% upper bound below the 10-point margin). Choices are transitive except Perplexity on short product descriptions (violation 7.5 points, upper bound 10.1). Display position matters, differently for each engine.
 - **Test 3.** Listicles rank above vendor pages (+0.43 on a 0-1 score). A title that repeats the question's words gains 18 points over a placebo title, a recommendation block 13, an invented statistic 2. In six-page rankings the title edit moves the page up about 1.1 places (12 of 12 pages).
