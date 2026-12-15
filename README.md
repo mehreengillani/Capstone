@@ -4,6 +4,7 @@
 
 **Links:** [Prompts](https://github.com/mehreengillani/Capstone/blob/main/prompts.py) · [Data bundle (request access)](https://drive.google.com/drive/folders/1vp1sEY7awBXjCVBoUAgrlCpK4vzWGYqq) · [DATA.md](DATA.md)
 
+**ShinyApp:** https://0142ja-mehreen-gillani.shinyapps.io/citation_in_ai_search/
 
 How stable are the sources an AI answer engine finds and cites, and what makes a page more likely to be chosen? The project compares three engines (Perplexity, Claude, OpenAI) in three tests.
 
